@@ -1,0 +1,14 @@
+# As versões de scikit-learn, numpy e pandas devem ser as mesmas usadas para gerar o heart_model.pkl
+# (o notebook imprime essas versões na seção 2). Se você regerar o modelo no Colab com outras
+# versões, atualize as três linhas abaixo.
+scikit-learn==1.9.1
+numpy==2.5.3
+pandas==3.0.5
+
+flask==3.1.3
+flask-openapi3==4.3.2
+flask-openapi3-swagger==5.31.0
+flask-cors==6.0.5
+pydantic==2.13.5
+
+pytest==9.1.1

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CardioPredict – Predição de Doença Cardíaca</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">♥</span>
+      <div>
+        <h1>CardioPredict</h1>
+        <p>Apoio à triagem de doença cardíaca com machine learning</p>
+      </div>
+    </div>
+    <span id="api-status" class="status status-pending">Verificando API…</span>
+  </header>
+
+  <main class="layout">
+    <form id="patient-form" class="card" novalidate>
+      <div class="form-header">
+        <h2>Dados clínicos do paciente</h2>
+        <div class="examples">
+          <button type="button" class="btn btn-ghost" data-example="low">Exemplo: baixo risco</button>
+          <button type="button" class="btn btn-ghost" data-example="high">Exemplo: alto risco</button>
+        </div>
+      </div>
+      <p class="hint">Nenhum dado de identificação é solicitado, e os dados enviados não são armazenados.</p>
+
+      <fieldset>
+        <legend>Dados gerais</legend>
+        <div class="grid">
+          <label>Idade (anos)
+            <input type="number" name="age" min="1" max="120" step="1" required>
+          </label>
+          <label>Sexo
+            <select name="sex" required>
+              <option value="">Selecione</option>
+              <option value="0">Feminino</option>
+              <option value="1">Masculino</option>
+            </select>
+          </label>
+          <label>Pressão arterial em repouso (mm Hg)
+            <input type="number" name="rest_bp" min="50" max="250" step="1" required>
+          </label>
+          <label>Colesterol sérico (mg/dl)
+            <input type="number" name="chol" min="80" max="700" step="1" required>
+          </label>
+          <label>Glicemia em jejum &gt; 120 mg/dl
+            <select name="fbs" required>
+              <option value="">Selecione</option>
+              <option value="0">Não</option>
+              <option value="1">Sim</option>
+            </select>
+          </label>
+          <label>Tipo de dor no peito
+            <select name="chest_pain" required>
+              <option value="">Selecione</option>
+              <option value="typical">Angina típica</option>
+              <option value="nontypical">Angina atípica</option>
+              <option value="nonanginal">Dor não anginosa</option>
+              <option value="asymptomatic">Assintomático</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Eletrocardiograma e teste de esforço</legend>
+        <div class="grid">
+          <label>ECG em repouso
+            <select name="rest_ecg" required>
+              <option value="">Selecione</option>
+              <option value="0">Normal</option>
+              <option value="1">Anormalidade de onda ST-T</option>
+              <option value="2">Hipertrofia ventricular esquerda</option>
+            </select>
+          </label>
+          <label>Frequência cardíaca máxima (bpm)
+            <input type="number" name="max_hr" min="50" max="250" step="1" required>
+          </label>
+          <label>Angina induzida por exercício
+            <select name="ex_ang" required>
+              <option value="">Selecione</option>
+              <option value="0">Não</option>
+              <option value="1">Sim</option>
+            </select>
+          </label>
+          <label>Depressão do segmento ST (oldpeak)
+            <input type="number" name="oldpeak" min="0" max="10" step="0.1" required>
+          </label>
+          <label>Inclinação do segmento ST
+            <select name="slope" required>
+              <option value="">Selecione</option>
+              <option value="1">Ascendente</option>
+              <option value="2">Plana</option>
+              <option value="3">Descendente</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Exames de imagem</legend>
+        <div class="grid">
+          <label>Vasos principais na fluoroscopia
+            <select name="ca" required>
+              <option value="">Selecione</option>
+              <option value="0">0</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+            </select>
+          </label>
+          <label>Cintilografia com tálio
+            <select name="thal" required>
+              <option value="">Selecione</option>
+              <option value="normal">Normal</option>
+              <option value="fixed">Defeito fixo</option>
+              <option value="reversable">Defeito reversível</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="reset" class="btn btn-secondary">Limpar</button>
+        <button type="submit" class="btn btn-primary" id="submit-button">Fazer predição</button>
+      </div>
+    </form>
+
+    <aside class="card result-panel" aria-live="polite">
+      <h2>Resultado</h2>
+      <div id="result" class="result result-empty">
+        <p>Preencha os dados do paciente e clique em <strong>Fazer predição</strong>.</p>
+      </div>
+      <p class="disclaimer">
+        Ferramenta de apoio à decisão. O resultado não substitui a avaliação de um médico.
+      </p>
+    </aside>
+  </main>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
