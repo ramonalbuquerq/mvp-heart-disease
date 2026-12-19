@@ -54,7 +54,7 @@ Etapas: definição do problema, análise exploratória, holdout estratificado 8
 
 ## 2. Back-end (API)
 
-Requer Python 3.11 ou superior.
+Requer Python 3.10 a 3.13 (as versões fixadas de scikit-learn, numpy e pandas são as mesmas do Google Colab usadas para gerar o modelo).
 
 ```bash
 cd api
