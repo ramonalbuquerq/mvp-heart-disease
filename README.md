@@ -36,12 +36,10 @@ mvp-heart-disease/
 │   │   ├── test_model_performance.py  # teste de desempenho do modelo (PyTest)
 │   │   └── test_api.py                # testes da rota de predição
 │   └── requirements.txt
-├── front/
-│   ├── index.html
-│   ├── styles.css
-│   └── scripts.js
-└── docs/
-    └── roteiro_video.md
+└── front/
+    ├── index.html
+    ├── styles.css
+    └── scripts.js
 ```
 
 ## 1. Notebook de machine learning
