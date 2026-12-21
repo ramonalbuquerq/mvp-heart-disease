@@ -1,5 +1,6 @@
 """API Flask que serve, de forma embarcada, o modelo de predição de doença cardíaca."""
 import logging
+import mimetypes
 
 from flask import redirect
 from flask_cors import CORS
@@ -8,6 +9,11 @@ from flask_openapi3 import Info, OpenAPI, Tag
 from config import CORS_ORIGINS, MODEL_HASH_PATH, MODEL_PATH
 from model import load_model, predict_patient
 from schemas import HealthSchema, PatientSchema, PredictionSchema
+
+# No Windows, o registro pode associar .js e .css a "text/plain", e o navegador
+# deixa de aplicar os arquivos do Swagger (a página fica em branco).
+mimetypes.add_type("application/javascript", ".js")
+mimetypes.add_type("text/css", ".css")
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger(__name__)
